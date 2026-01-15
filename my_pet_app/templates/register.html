@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>注册 - 宠物社交</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #e6f7ff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); width: 400px; text-align: center; }
+        h2 { color: #007bff; margin-bottom: 25px; }
+        form { text-align: left; }
+        input[type="text"], input[type="password"], select, input[type="file"] { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background-color: #4CAF50; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px; margin-top: 20px; }
+        button:hover { background-color: #45a049; }
+        .error { color: red; margin-bottom: 15px; text-align: center; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        .flash-message { margin-bottom: 15px; padding: 10px; border-radius: 5px; font-weight: bold; text-align: center; }
+        .flash-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .flash-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .flash-info { background-color: #e2e3e5; color: #383d41; border: 1px solid #d6d8db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🐶 注册新账户</h2>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="flash-message flash-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        
+        <form method="POST" action="{{ url_for('register') }}" enctype="multipart/form-data">
+            
+            <fieldset style="border: 1px solid #007bff; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <legend style="font-size: 1.2em; color: #007bff; font-weight: bold; padding: 0 10px;">👤 主人信息</legend>
+                <input type="text" name="username" placeholder="用户名 (用于登录)" required>
+                <input type="password" name="password" placeholder="密码" required>
+            </fieldset>
+
+            <fieldset style="border: 1px solid #ff9800; padding: 20px; border-radius: 8px;">
+                <legend style="font-size: 1.2em; color: #ff9800; font-weight: bold; padding: 0 10px;">🐾 宠物信息</legend>
+                
+                <input type="text" name="pet_name" placeholder="宠物名字" required>
+                
+                <label for="pet_species">物种:</label>
+                <select name="pet_species" id="pet_species" required>
+                    <option value="" disabled selected>请选择物种</option>
+                    <option value="dog">狗 🐕</option>
+                    <option value="cat">猫 🐈</option>
+                    <option value="bird">鸟 🐦</option>
+                    <option value="rodent">啮齿动物 🐹</option>
+                    <option value="reptile">爬行动物 🐍</option>
+                    <option value="other">其他</option>
+                </select>
+
+                <label for="pet_energy">能量水平 (1-5):</label>
+                <select name="pet_energy" id="pet_energy" required>
+                    <option value="" disabled selected>请选择能量水平</option>
+                    <option value="1">1 (慵懒)</option>
+                    <option value="2">2 (平静)</option>
+                    <option value="3">3 (好动)</option>
+                    <option value="4">4 (活泼)</option>
+                    <option value="5">5 (精力无限)</option>
+                </select>
+                
+                <label for="pet_photo">宠物照片 (.jpg, .png):</label>
+                <input type="file" name="pet_photo" id="pet_photo" accept=".jpg, .jpeg, .png, .gif" required>
+            </fieldset>
+
+            <button type="submit">注册并开始匹配</button>
+        </form>
+    </div>
+</body>
+</html>

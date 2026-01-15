@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>宠物商城 🛒</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f7f9fc; color: #333; padding: 20px; padding-bottom: 80px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h2 { text-align: center; color: #ff9800; margin-bottom: 30px; }
+        
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+            gap: 25px; 
+        }
+        .product-card {
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+            padding: 15px;
+            text-align: left;
+            transition: transform 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        .product-photo { 
+            width: 100%; 
+            height: 150px; 
+            object-fit: cover; 
+            border-radius: 8px; 
+            margin-bottom: 10px; 
+        }
+        .product-name { font-size: 1.1em; font-weight: bold; margin-bottom: 5px; }
+        .product-price { color: #cc0000; font-size: 1.2em; font-weight: bold; margin-bottom: 10px; }
+        .btn-buy { 
+            background-color: #4CAF50; 
+            color: white; 
+            padding: 10px 15px; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            display: block; 
+            width: 100%; 
+            text-align: center;
+        }
+        
+        /* 底部导航栏样式 (请保持一致) */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background-color: white; border-top: 1px solid #eee; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); z-index: 1000; }
+        .nav-item { text-align: center; text-decoration: none; color: #888; font-size: 0.75em; padding: 5px 10px; }
+        .nav-item.active { color: #007bff; font-weight: bold; }
+        .nav-icon { font-size: 1.5em; display: block; margin-bottom: 3px; }
+
+        .flash-message { margin-bottom: 15px; padding: 10px; border-radius: 5px; font-weight: bold; text-align: center; }
+        .flash-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .flash-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .flash-info { background-color: #e2e3e5; color: #383d41; border: 1px solid #d6d8db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🛒 宠物商城</h2>
+        <p style="text-align: center; color: #555;">发现最适合您宠物的优质用品！</p>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="flash-message flash-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="product-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename=product['photo_url']) }}" alt="{{ product['name'] }}" class="product-photo">
+                    <div class="product-name">{{ product['name'] }}</div>
+                    <p>{{ product['desc'] }}</p>
+                    <div class="product-price">¥ {{ "%.2f" | format(product['price']) }}</div>
+                    
+                    <button class="btn-buy" data-product-name="{{ product['name'] | e }}" onclick="showAlert(this)">立即购买</button>
+                    
+                </div>
+            {% endfor %}
+        </div>
+        
+        {% if not products %}
+            <p style="text-align: center; padding: 50px;">目前没有商品上架。</p>
+        {% endif %}
+
+    </div>
+    
+    <div class="bottom-nav">
+        <a href="{{ url_for('dashboard') }}" class="nav-item">
+            <span class="nav-icon">🔥</span> 滑动
+        </a>
+        <a href="{{ url_for('shop') }}" class="nav-item active">
+            <span class="nav-icon">🛒</span> 商城
+        </a>
+        <a href="{{ url_for('chat_list') }}" class="nav-item">
+            <span class="nav-icon">💬</span> 对话
+        </a>
+        <a href="{{ url_for('settings') }}" class="nav-item">
+            <span class="nav-icon">⚙️</span> 设置
+        </a>
+    </div>
+
+    <script>
+        function showAlert(buttonElement) {
+            // 安全地从 HTML 元素中读取数据
+            const productName = buttonElement.getAttribute('data-product-name');
+            
+            // 执行 alert
+            alert('已加入购物车：' + productName);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>对话列表</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f7f9fc; color: #333; padding: 20px; padding-bottom: 80px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        h2 { text-align: center; color: #007bff; margin-bottom: 30px; }
+        .match-list { list-style: none; padding: 0; }
+        .match-list li { margin-bottom: 10px; }
+        .match-link {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            text-decoration: none;
+            color: #333;
+            transition: background 0.2s;
+        }
+        .match-link:hover { background: #e6f7ff; }
+        .match-photo { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; margin-right: 15px; border: 2px solid #007bff;}
+        .match-info { flex-grow: 1; }
+        .match-name { font-weight: bold; font-size: 1.1em; }
+        .no-matches { text-align: center; padding: 50px; color: #555; }
+
+        /* 底部导航栏样式 (请保持一致) */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background-color: white; border-top: 1px solid #eee; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); z-index: 1000; }
+        .nav-item { text-align: center; text-decoration: none; color: #888; font-size: 0.75em; padding: 5px 10px; }
+        .nav-item.active { color: #007bff; font-weight: bold; }
+        .nav-icon { font-size: 1.5em; display: block; margin-bottom: 3px; }
+
+        .flash-message { margin-bottom: 15px; padding: 10px; border-radius: 5px; font-weight: bold; text-align: center; }
+        .flash-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .flash-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .flash-info { background-color: #e2e3e5; color: #383d41; border: 1px solid #d6d8db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>💬 我的匹配对话</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="flash-message flash-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if matches %}
+            <ul class="match-list">
+                {% for match in matches %}
+                    <li>
+                        <a href="{{ url_for('chat', matched_id=match['matched_user_id']) }}" class="match-link">
+                            <img src="{{ url_for('static', filename=match['pet_photo']) }}" alt="{{ match['pet_name'] }}" class="match-photo">
+                            <div class="match-info">
+                                <span class="match-name">{{ match['pet_name'] }}</span>
+                                <small> (主人: {{ match['matched_username'] }})</small>
+                            </div>
+                            <span>></span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="no-matches">
+                <p>您还没有匹配成功的会话，快去滑动吧！</p>
+                <a href="{{ url_for('dashboard') }}">去滑动</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="bottom-nav">
+        <a href="{{ url_for('dashboard') }}" class="nav-item">
+            <span class="nav-icon">🔥</span> 滑动
+        </a>
+        <a href="{{ url_for('shop') }}" class="nav-item">
+            <span class="nav-icon">🛒</span> 商城
+        </a>
+        <a href="{{ url_for('chat_list') }}" class="nav-item active">
+            <span class="nav-icon">💬</span> 对话
+        </a>
+        <a href="{{ url_for('settings') }}" class="nav-item">
+            <span class="nav-icon">⚙️</span> 设置
+        </a>
+    </div>
+</body>
+</html>

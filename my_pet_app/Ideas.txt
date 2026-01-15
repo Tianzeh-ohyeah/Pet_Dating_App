@@ -1,0 +1,9 @@
+Basically a dating app, letting people who have pets to have a community
+
+Features
+1. Swipe, Match, Discuss (species, size...)
+2. Shop for pet products
+3. Posts (Trigger discussion)
+4. Adoption (Map + Adopters)
+5. Party Maps/Community Events
+6. Pet Status
